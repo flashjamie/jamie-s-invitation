@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我要登出啦！餞別宴邀請函</title>
+<style>
+    /* 隱藏捲軸，避免按鈕飛到畫面外造成捲動 */
+    body { font-family: 'Microsoft JhengHei', sans-serif; text-align: center; background-color: #f0f8ff; padding: 20px; overflow: hidden; margin: 0; }
+    .card { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 500px; margin: 50px auto; position: relative; z-index: 1; }
+    h1 { color: #ff6b6b; margin-bottom: 10px; }
+    .subtitle { color: #666; font-size: 0.9em; margin-bottom: 20px; }
+    .info { font-size: 1.1em; margin: 20px 0; color: #333; text-align: left; background: #fff3cd; padding: 20px; border-radius: 15px; line-height: 1.6; }
+    .btn-container { margin-top: 30px; display: flex; justify-content: center; gap: 15px; height: 50px; }
+    button { font-size: 1.2em; padding: 12px 24px; border: none; border-radius: 10px; cursor: pointer; font-weight: bold; }
+    #btn-yes { background-color: #4ecdc4; color: white; position: relative; z-index: 2; transition: transform 0.2s; }
+    #btn-yes:hover { transform: scale(1.05); }
+    
+    /* 拒絕按鈕加上動畫效果，讓它飛得更滑順 */
+    #btn-no { background-color: #ff6b6b; color: white; position: absolute; z-index: 10; transition: top 0.2s ease-out, left 0.2s ease-out; }
+    
+    #message { font-size: 1.2em; font-weight: bold; margin-top: 20px; line-height: 1.5; }
+    .form-link { display: inline-block; margin-top: 15px; padding: 10px 20px; background-color: #ff6b6b; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; }
+</style>
+</head>
+<body>
+    <div class="card">
+        <h1>🚀系統公告：我要登出啦！🚀</h1>
+        <p class="subtitle">親愛的戰友們，離開前必須揪大家一起吃頓好料！</p>
+        
+        <div class="info">
+            <p>📅 <strong>時間：</strong>2026年4月9日 (四) 晚上 7:00</p>
+            <p>📍 <strong>地點：</strong>夏林海鮮炭燒</p>
+            <p>🥤 <strong>備註：</strong>本局為純吃飯、喝飲料的健康局，無酒精也歡樂！</p>
+        </div>
+
+        <h3 id="question">你願意來參加我的畢業聚餐嗎？</h3>
+        
+        <div class="btn-container" id="buttons">
+            <button id="btn-yes" onclick="accept()">😍 必須的！我要吃爆！</button>
+            <button id="btn-no" onmouseover="dodge(event)" ontouchstart="dodge(event)">😢 殘念，我不行...</button>
+        </div>
+        
+        <div id="message"></div>
+    </div>
+
+    <script>
+        function dodge(e) {
+            // 防止手機點擊事件觸發
+            if(e) e.preventDefault(); 
+            
+            const btnNo = document.getElementById('btn-no');
+            
+            // 讓按鈕脫離原本的排版，變成可以在全螢幕任意移動
+            if (btnNo.style.position !== 'fixed') {
+                btnNo.style.position = 'fixed';
+            }
+            
+            // 計算螢幕的安全範圍，避免按鈕飛到畫面外面
+            const maxX = window.innerWidth - btnNo.offsetWidth - 20;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 20;
+            
+            // 產生隨機座標
+            const randomX = Math.max(10, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(10, Math.floor(Math.random() * maxY));
+
+            // 移動按鈕
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        function accept() {
+            document.getElementById('question').style.display = 'none';
+            document.getElementById('buttons').style.display = 'none';
+            document.getElementById('btn-no').style.display = 'none'; // 徹底隱藏拒絕按鈕
+            
+            // 記得把下方的 # 換成你的 Google 表單網址
+            document.getElementById('message').innerHTML = 
+                "<span style='color: #4ecdc4;'>🎉 太棒了！我就知道你最挺我！</span><br>" + 
+                "<a href='https://forms.gle/nNeYbpULirDmVqRU6' target='_blank' class='form-link'>👉 請點此填寫【訂位確認表單】</a>";
+        }
+    </script>
+</body>
+</html>
